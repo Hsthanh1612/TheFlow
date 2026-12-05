@@ -460,6 +460,15 @@ test('13e. nhân sự theo email, thiết lập Ban 3 bước và ủy quyền',
   await expect(p.getByText('Đã thu hồi.')).toBeVisible();
 });
 
+test('13f. hướng dẫn theo vai trò: mở sẵn đúng vai trò, đổi được sang vai trò khác', async () => {
+  const p = an.page;
+  await p.getByRole('link', { name: 'Hướng dẫn' }).click();
+  await expect(p.getByRole('heading', { name: /Trưởng đơn vị/ })).toBeVisible();
+  await expect(p.getByRole('button', { name: /Trưởng đơn vị · bạn/ })).toHaveAttribute('aria-pressed', 'true');
+  await p.getByRole('button', { name: 'Chủ nhiệm khoa' }).click();
+  await expect(p.getByText('Ủy quyền', { exact: false }).first()).toBeVisible();
+});
+
 test('14. không có lỗi console / trang / request nghiêm trọng trong toàn bộ kịch bản', async () => {
   const all = [...admin.errors, ...an.errors];
   expect(all, all.join('\n')).toEqual([]);

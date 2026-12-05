@@ -9,6 +9,7 @@ import { HomePage } from './pages/Home';
 import { TasksPage } from './pages/TasksPage';
 import { TaskDetailPage } from './pages/TaskDetail';
 import { DocsPage } from './pages/DocsPage';
+import { GuidePage } from './pages/GuidePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { SettingsPage } from './pages/settings/SettingsPage';
 import { ManagerShell } from './pages/manage/ManagerShell';
@@ -51,6 +52,7 @@ export function App() {
             <Route path="/tasks/:view" element={<TasksPage />} />
             <Route path="/task/:id" element={<TaskDetailPage />} />
             <Route path="/docs" element={<DocsPage />} />
+            <Route path="/guide" element={<GuidePage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/goals" element={<GoalsPage />} />
             <Route path="/settings" element={<SettingsPage />} />

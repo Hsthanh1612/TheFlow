@@ -50,6 +50,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <NavItem to="/tasks/calendar" icon="calendar">Lịch Khoa</NavItem>
           <NavItem to="/tasks/timeline" icon="timeline">Timeline</NavItem>
           <NavItem to="/docs" icon="doc">Tài liệu</NavItem>
+          <NavItem to="/guide" icon="help">Hướng dẫn</NavItem>
           {(canConfig || canUsers) && <NavItem to="/settings" icon="settings">Cấu hình</NavItem>}
           {showManage && (
             <>

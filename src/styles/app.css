@@ -554,3 +554,9 @@ i.sw.wl-ok { background: #7ED6A1; } i.sw.wl-high { background: #F5C15A; } i.sw.w
 .adv summary::-webkit-details-marker { display: none; }
 .adv summary::after { content: ' ▾'; }
 .adv:not([open]) summary::after { content: ' ▸'; }
+
+/* Hướng dẫn theo vai trò */
+.guide { list-style: none; counter-reset: g; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.guide li { counter-increment: g; display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; align-items: start; padding: 10px 12px; border: 2px solid var(--edge-soft); border-radius: 14px; }
+.guide li::before { content: counter(g); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--p); }
+.guide li span { color: var(--ink-2); }

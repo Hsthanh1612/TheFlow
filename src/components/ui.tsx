@@ -10,6 +10,7 @@ const PATHS: Record<string, string> = {
   list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   doc: 'M6 3h8l4 4v14H6zM14 3v4h4',
+  help: 'M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01',
   settings: 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
   search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4',
   bell: 'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4',
