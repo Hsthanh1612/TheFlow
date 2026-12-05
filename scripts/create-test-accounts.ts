@@ -1,4 +1,4 @@
-// Tạo 3 tài khoản thử TRÊN DATABASE THẬT: Chủ nhiệm khoa, Trưởng Ban Đào tạo, Thành viên (không quyền quản lý việc).
+// Tạo 4 tài khoản thử TRÊN DATABASE THẬT: Chủ nhiệm khoa, Trưởng Ban Đào tạo, hai Thành viên (không quyền quản lý việc).
 // Chạy một lần, bằng tài khoản quản trị của bạn (mật khẩu chỉ nằm trong biến môi trường của lệnh, không lưu ở đâu):
 //   ADMIN_EMAIL=... ADMIN_PASSWORD=... VITE_FIREBASE_API_KEY=... VITE_FIREBASE_AUTH_DOMAIN=... VITE_FIREBASE_PROJECT_ID=... VITE_FIREBASE_APP_ID=... \
 //   npx tsx scripts/create-test-accounts.ts
@@ -20,7 +20,8 @@ const at = () => new Date().toISOString();
 const ACCOUNTS = [
   { login: 'chu_nhiem', name: 'Chủ nhiệm Khoa (test)', unit: 'khoa', role: ROLE.DEAN },
   { login: 'truong_ban', name: 'Trưởng Ban Đào tạo (test)', unit: 'ban_dt', role: ROLE.HEAD },
-  { login: 'thanh_vien', name: 'Thành viên (test)', unit: 'ban_dt', role: ROLE.MEMBER },
+  { login: 'thanh_vien_1', name: 'Thành viên 1 (test)', unit: 'ban_dt', role: ROLE.MEMBER },
+  { login: 'thanh_vien_2', name: 'Thành viên 2 (test)', unit: 'ban_dt', role: ROLE.MEMBER },
 ];
 
 async function main() {
@@ -53,7 +54,7 @@ async function main() {
     await setDoc(doc(db, 'users', uid), { name: entry.name, email, active: true, unitId: entry.unitId, assignments: entry.assignments, scopes: computeScopes(entry.assignments, roles, units), createdAt: at() });
     console.log('Đã tạo:', email, '·', a.role, '@', a.unit);
   }
-  console.log(`Xong. Đăng nhập bằng tên tài khoản (chu_nhiem / truong_ban / thanh_vien) + mật khẩu ${TEST_PASSWORD}.`);
+  console.log(`Xong. Đăng nhập bằng tên tài khoản (chu_nhiem / truong_ban / thanh_vien_1 / thanh_vien_2) + mật khẩu ${TEST_PASSWORD}.`);
   process.exit(0);
 }
 main().catch((e) => { console.error('Lỗi:', e instanceof Error ? e.message : e); process.exit(1); });

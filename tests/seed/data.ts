@@ -5,7 +5,8 @@ export interface Member { name: string; email: string; role: string; unit: strin
 export const MEMBERS: Member[] = [
   { name: 'Chủ nhiệm Khoa (test)', email: 'chu_nhiem@khoa.test', role: 'truong_khoa', unit: 'khoa' },
   { name: 'Trưởng Ban Đào tạo (test)', email: 'truong_ban@khoa.test', role: 'truong_bo_mon', unit: 'ban_dt' },
-  { name: 'Thành viên (test)', email: 'thanh_vien@khoa.test', role: 'giang_vien', unit: 'cnpm' },
+  { name: 'Thành viên 1 (test)', email: 'thanh_vien_1@khoa.test', role: 'giang_vien', unit: 'ban_dt' },
+  { name: 'Thành viên 2 (test)', email: 'thanh_vien_2@khoa.test', role: 'giang_vien', unit: 'ban_dt' },
   { name: 'Nguyễn Văn An', email: 'an@khoa.test', role: 'truong_bo_mon', unit: 'cnpm' },
   { name: 'Trần Thị Bích', email: 'bich@khoa.test', role: 'truong_bo_mon', unit: 'httt' },
   { name: 'Đặng Quốc Huy', email: 'huy@khoa.test', role: 'truong_bo_mon', unit: 'khdl' },

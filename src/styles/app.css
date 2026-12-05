@@ -560,3 +560,12 @@ i.sw.wl-ok { background: #7ED6A1; } i.sw.wl-high { background: #F5C15A; } i.sw.w
 .guide li { counter-increment: g; display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; align-items: start; padding: 10px 12px; border: 2px solid var(--edge-soft); border-radius: 14px; }
 .guide li::before { content: counter(g); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--p); }
 .guide li span { color: var(--ink-2); }
+
+/* Hướng dẫn từng mục */
+.tour { position: fixed; inset: 0; z-index: 3000; }
+.tour-hl { position: fixed; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(10, 14, 30, .55); outline: 3px solid var(--p); pointer-events: none; transition: all .3s var(--ease); }
+.tour-pop { position: fixed; background: color-mix(in srgb, var(--ink) 4%, var(--bg)); color: var(--ink); border: 2px solid var(--edge); border-radius: 16px; padding: 14px 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); display: flex; flex-direction: column; gap: 6px; transition: left .3s var(--ease), top .3s var(--ease); }
+.tour-pop h3 { margin: 0; font-size: 16px; }
+.tour-pop p { margin: 0; color: var(--ink-2); line-height: 1.45; }
+.tour-pop small { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .tour-hl, .tour-pop { transition: none; } }

@@ -74,7 +74,8 @@ export async function seed(): Promise<string> {
   const rev = (email?: string) => (email ? [uid(email)] : []);
   const tasks: T[] = [
     // Báo cáo (duyệt 2 cấp)
-    { title: 'Soạn kế hoạch giảng dạy học phần Nhập môn lập trình', type: 'giao_vu', unit: 'cnpm', who: ['thanh_vien@khoa.test'], reviewer: 'an@khoa.test', start: -2, due: 9, pri: 'normal', final: 'doing', desc: 'Việc mẫu của tài khoản thành viên.' },
+    { title: 'Soạn kế hoạch giảng dạy học phần Nhập môn lập trình', type: 'giao_vu', unit: 'ban_dt', who: ['thanh_vien_1@khoa.test'], reviewer: 'truong_ban@khoa.test', start: -2, due: 9, pri: 'normal', final: 'doing', desc: 'Việc mẫu của tài khoản thành viên.' },
+    { title: 'Tổng hợp phản hồi của sinh viên về lịch học', type: 'giao_vu', unit: 'ban_dt', who: ['thanh_vien_2@khoa.test'], reviewer: 'truong_ban@khoa.test', start: -1, due: 7, pri: 'normal', final: 'todo', desc: 'Việc mẫu của tài khoản thành viên thứ hai.' },
     { title: 'Rà soát chương trình đào tạo ngành CNTT', type: 'bao_cao', unit: 'ban_dt', who: ['truong_ban@khoa.test'], reviewer: 'chu_nhiem@khoa.test', start: -5, due: 12, pri: 'high', fields: { hoc_ky: 'HK1' }, final: 'doing', desc: 'Việc mẫu của Trưởng Ban Đào tạo.' },
     { title: 'Báo cáo tổng kết học kỳ 1', type: 'bao_cao', unit: 'cnpm', who: ['cuong@khoa.test'], reviewer: 'an@khoa.test', start: -20, due: 6, pri: 'high', labels: ['học kỳ', 'quan trọng'], check: ['Thu thập số liệu', 'Viết báo cáo', 'Trưởng bộ môn xem', 'Nộp Khoa'], fields: { hoc_ky: 'HK1', don_vi_nop: 'Bộ môn CNPM' }, final: 'doing', desc: 'Tổng kết kết quả giảng dạy và nghiên cứu học kỳ 1.' },
     { title: 'Báo cáo tình hình sinh viên cảnh báo học vụ', type: 'bao_cao', unit: 'httt', who: ['duc@khoa.test'], reviewer: 'bich@khoa.test', start: -12, due: 2, pri: 'high', fields: { hoc_ky: 'HK1' }, final: 'review' },

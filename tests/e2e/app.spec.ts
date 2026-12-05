@@ -460,13 +460,17 @@ test('13e. nhân sự theo email, thiết lập Ban 3 bước và ủy quyền',
   await expect(p.getByText('Đã thu hồi.')).toBeVisible();
 });
 
-test('13f. hướng dẫn theo vai trò: mở sẵn đúng vai trò, đổi được sang vai trò khác', async () => {
+test('13f. nút hướng dẫn cạnh nút sáng/tối: đi qua từng mục theo vai trò', async () => {
   const p = an.page;
-  await p.getByRole('link', { name: 'Hướng dẫn' }).click();
-  await expect(p.getByRole('heading', { name: /Trưởng đơn vị/ })).toBeVisible();
-  await expect(p.getByRole('button', { name: /Trưởng đơn vị · bạn/ })).toHaveAttribute('aria-pressed', 'true');
-  await p.getByRole('button', { name: 'Chủ nhiệm khoa' }).click();
-  await expect(p.getByText('Ủy quyền', { exact: false }).first()).toBeVisible();
+  await p.getByRole('button', { name: 'Hướng dẫn sử dụng' }).click();
+  const tour = p.getByRole('dialog', { name: 'Hướng dẫn giao diện' });
+  await expect(tour.getByRole('heading', { name: 'Việc của tôi' })).toBeVisible();
+  await expect(tour.getByText('những việc đang chờ bạn xử lý')).toBeVisible(); // lời riêng cho Trưởng đơn vị
+  await tour.getByRole('button', { name: 'Tiếp' }).click();
+  await expect(tour.getByRole('heading', { name: 'Bảng Kanban' })).toBeVisible();
+  await p.keyboard.press('Escape');
+  await expect(tour).toBeHidden();
+  await expect(p.getByRole('link', { name: 'Hướng dẫn' })).toHaveCount(0); // không còn là một danh mục
 });
 
 test('13g. hộp chào lần đăng nhập đầu: hiện đúng vai trò, đóng rồi không hiện lại', async ({ browser }) => {

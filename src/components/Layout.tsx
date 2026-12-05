@@ -15,12 +15,14 @@ import { CommandPalette } from './CommandPalette';
 import { TimerChip } from './TimerChip';
 import { ThemePicker } from './ThemePicker';
 import { ModeToggle } from './ModeToggle';
+import { GuideButton } from './GuideButton';
+import { Tour } from './Tour';
 import { Logo } from './Logo';
 import { Welcome } from './Welcome';
 
 function NavItem({ to, icon, children, badge, badgeClass }: { to: string; icon: string; children: ReactNode; badge?: number; badgeClass?: string }) {
   return (
-    <NavLink to={to} end={to === '/'} className={({ isActive }) => `nav${isActive ? ' on' : ''}`}>
+    <NavLink to={to} end={to === '/'} data-guide={to} className={({ isActive }) => `nav${isActive ? ' on' : ''}`}>
       <Icon name={icon} />
       {children}
       {badge !== undefined && badge > 0 && <span className={`b ${badgeClass ?? 'rev'}`}>{badge}</span>}
@@ -44,6 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="app">
       <Welcome />
+      <Tour />
       <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Bỏ qua tới nội dung</a>
       <aside className="side" aria-label="Điều hướng chính">
         <div className="brand"><Logo />Việc của Khoa</div>
@@ -53,7 +56,6 @@ export function Layout({ children }: { children: ReactNode }) {
           <NavItem to="/tasks/calendar" icon="calendar">Lịch Khoa</NavItem>
           <NavItem to="/tasks/timeline" icon="timeline">Timeline</NavItem>
           <NavItem to="/docs" icon="doc">Tài liệu</NavItem>
-          <NavItem to="/guide" icon="help">Hướng dẫn</NavItem>
           {(canConfig || canUsers) && <NavItem to="/settings" icon="settings">Cấu hình</NavItem>}
           {showManage && (
             <>
@@ -136,7 +138,7 @@ function Topbar() {
 
   return (
     <header className="top">
-      <form role="search" className="search" onSubmit={(e) => { e.preventDefault(); nav(`/tasks/list?q=${encodeURIComponent(q)}`); }}>
+      <form role="search" className="search" data-guide="search" onSubmit={(e) => { e.preventDefault(); nav(`/tasks/list?q=${encodeURIComponent(q)}`); }}>
         <Icon name="search" size={16} />
         <input type="search" placeholder="Tìm việc theo tiêu đề…" aria-label="Tìm kiếm việc" value={q} onChange={(e) => setQ(e.target.value)} />
         <button type="button" className="kbd-hint" onClick={() => setPalette(true)} aria-label="Mở tìm kiếm nhanh (Ctrl hoặc Cmd + K)" title="Tìm kiếm nhanh"><kbd>⌘</kbd><kbd>K</kbd></button>
@@ -145,11 +147,12 @@ function Topbar() {
       <div className="tr">
         <TimerChip />
         <ModeToggle />
+        <GuideButton />
         <span className={`sync${online && toast.pending === 0 ? '' : ' warn'}`} role="status">
           {!online ? 'Mất kết nối — chưa đồng bộ' : toast.pending > 0 ? 'Đang gửi lên máy chủ…' : 'Đã đồng bộ'}
         </span>
         <div className="rel">
-          <button className="ib" aria-label={`Thông báo${unread.length ? `, ${unread.length} chưa đọc` : ''}`} aria-haspopup="dialog" aria-expanded={openBell} onClick={() => setOpenBell((v) => !v)}>
+          <button className="ib" data-guide="bell" aria-label={`Thông báo${unread.length ? `, ${unread.length} chưa đọc` : ''}`} aria-haspopup="dialog" aria-expanded={openBell} onClick={() => setOpenBell((v) => !v)}>
             <Icon name="bell" />{unread.length > 0 && <em />}
           </button>
           {openBell && (
@@ -173,9 +176,9 @@ function Topbar() {
             </div>
           )}
         </div>
-        <button className="btn cta" onClick={() => form.open()}><Icon name="plus" size={16} />Tạo việc</button>
+        <button className="btn cta" data-guide="create" onClick={() => form.open()}><Icon name="plus" size={16} />Tạo việc</button>
         <div className="rel">
-          <button className="ib" style={{ borderRadius: '50%' }} aria-label={`Tài khoản ${profile?.name ?? ''}`} aria-haspopup="menu" aria-expanded={openMenu} onClick={() => setOpenMenu((v) => !v)}>
+          <button className="ib" data-guide="account" style={{ borderRadius: '50%' }} aria-label={`Tài khoản ${profile?.name ?? ''}`} aria-haspopup="menu" aria-expanded={openMenu} onClick={() => setOpenMenu((v) => !v)}>
             <Avatar name={profile?.name ?? '?'} label={false} />
           </button>
           {openMenu && (
