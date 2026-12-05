@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Icon, Avatar } from './ui';
 import { useAuth } from '../state/auth';
@@ -30,6 +30,29 @@ function NavItem({ to, icon, children, badge, badgeClass }: { to: string; icon: 
   );
 }
 
+/** Nền của mục đang chọn: một khối trượt từ mục cũ sang mục mới. */
+function useSlidingPill(path: string, deps: unknown[]) {
+  const nav = useRef<HTMLElement>(null);
+  const [pill, setPill] = useState<{ y: number; h: number; ready: boolean } | null>(null);
+  useLayoutEffect(() => {
+    const el = nav.current;
+    if (!el) return;
+    const measure = () => {
+      const on = el.querySelector<HTMLElement>('a.nav.on');
+      if (!on || on.offsetHeight === 0) { setPill(null); return; }
+      const y = on.getBoundingClientRect().top - el.getBoundingClientRect().top;
+      setPill((old) => (old && old.y === y && old.h === on.offsetHeight ? old : { y, h: on.offsetHeight, ready: old !== null }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    el.addEventListener('toggle', measure, true);
+    return () => { ro.disconnect(); el.removeEventListener('toggle', measure, true); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [path, ...deps]);
+  return { nav, pill };
+}
+
 export function Layout({ children }: { children: ReactNode }) {
   const { principal, profile } = useAuth();
   const loc = useLocation();
@@ -43,6 +66,8 @@ export function Layout({ children }: { children: ReactNode }) {
   const myApprovals = useMemo(() => tasks.filter((t) => categoryOfTask(t) === 'review' && (t.reviewerIds.includes(profile?.uid ?? '') || hasPerm(principal, 'task.approve', t.unitId))).length, [tasks, categoryOfTask, profile, principal]);
   const risks = useMemo(() => (showManage ? riskList(tasks, wfOfTask, settings, today).length : 0), [showManage, tasks, wfOfTask, settings, today]);
 
+  const { nav: navRef, pill } = useSlidingPill(loc.pathname, [showManage, canConfig, canUsers, canBulk, canReport]);
+
   return (
     <div className="app">
       <Welcome />
@@ -50,7 +75,8 @@ export function Layout({ children }: { children: ReactNode }) {
       <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Bỏ qua tới nội dung</a>
       <aside className="side" aria-label="Điều hướng chính">
         <div className="brand"><Logo />Việc của Khoa</div>
-        <nav className="col" style={{ gap: 4 }} aria-label="Menu">
+        <nav className="col navwrap" ref={navRef} style={{ gap: 4 }} aria-label="Menu">
+          {pill && <span className={`nav-pill${pill.ready ? ' go' : ''}`} aria-hidden="true" style={{ transform: `translateY(${pill.y}px)`, height: pill.h }} />}
           <NavItem to="/" icon="home">Việc của tôi</NavItem>
           <NavItem to="/tasks/kanban" icon="kanban">Bảng Kanban</NavItem>
           <NavItem to="/tasks/calendar" icon="calendar">Lịch Khoa</NavItem>
@@ -87,7 +113,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </aside>
       <div className="main">
         <Topbar />
-        <main className="content" id="main" tabIndex={-1} style={{ outline: 'none' }}>{children}</main>
+        <main className="content" id="main" tabIndex={-1} style={{ outline: 'none' }}><div className="page" key={loc.pathname}>{children}</div></main>
       </div>
     </div>
   );
