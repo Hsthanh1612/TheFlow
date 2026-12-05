@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { claimFirstAdmin, resetPassword, signIn, signInGoogle, signOut, signUp } from '../services/firebase/authService';
+import { claimFirstAdmin, resetPassword, signIn, signOut, signUp } from '../services/firebase/authService';
 import { useAuth } from '../state/auth';
 import { useToast } from '../state/toast';
 import { AppError, messageOf } from '../services/errors';
@@ -26,7 +26,6 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
-  const [showPw, setShowPw] = useState(false);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -52,17 +51,7 @@ export function LoginPage() {
 
   return (
     <Shell title={mode === 'in' ? 'Đăng nhập' : mode === 'up' ? 'Tạo tài khoản' : 'Quên mật khẩu'}>
-      {mode === 'in' && (
-        <>
-        <button className="btn pri" type="button" disabled={busy} onClick={async () => { setBusy(true); setError(''); try { await signInGoogle(); } catch (err) { setError(messageOf(err)); } finally { setBusy(false); } }}>
-          Đăng nhập bằng Google (email do trường cấp)
-        </button>
-        <p className="note" style={{ margin: 0 }}>Dùng email do trường cấp. Vai trò của bạn đã được Khoa thiết lập sẵn, không cần đăng ký.</p>
-        {error && !showPw && <div className="alert err" role="alert">{error}</div>}
-        {!showPw && <button className="linkbtn" type="button" onClick={() => setShowPw(true)}>Đăng nhập bằng tài khoản và mật khẩu</button>}
-        </>
-      )}
-      {(mode !== 'in' || showPw) && <form onSubmit={submit} className="col" noValidate>
+      <form onSubmit={submit} className="col" noValidate>
         {mode === 'up' && (
           <Field label="Họ và tên" htmlFor="name">
             <input id="name" className="inp" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
@@ -79,7 +68,7 @@ export function LoginPage() {
         {error && <div className="alert err" role="alert">{error}</div>}
         {info && <div className="alert info" role="status">{info}</div>}
         <button className="btn pri" type="submit" disabled={busy}>{busy ? 'Đang xử lý…' : mode === 'in' ? 'Đăng nhập' : mode === 'up' ? 'Tạo tài khoản' : 'Gửi liên kết'}</button>
-      </form>}
+      </form>
       <div className="row" style={{ justifyContent: 'space-between' }}>
         {mode !== 'in' ? <button className="linkbtn" onClick={() => setMode('in')}>Đã có tài khoản? Đăng nhập</button> : <button className="linkbtn" onClick={() => setMode('up')}>Tạo tài khoản mới</button>}
         {mode === 'in' && <button className="linkbtn" onClick={() => setMode('reset')}>Quên mật khẩu</button>}
@@ -125,7 +114,7 @@ export function PendingPage() {
           <button className="btn pri" disabled={busy} onClick={claim}>{busy ? 'Đang thiết lập…' : 'Trở thành quản trị viên'}</button>
         </>
       ) : (
-        <p>Xin chào <strong>{profile.name}</strong> ({profile.email}). Email này <strong>chưa có trong danh sách nhân sự của Khoa</strong>, nên chưa được cấp quyền. Hãy liên hệ Văn phòng Khoa hoặc Chủ nhiệm khoa để được thêm vào, rồi đăng nhập lại.</p>
+        <p>Xin chào <strong>{profile.name}</strong> ({profile.email}). Tài khoản của bạn đã được tạo và đang <strong>chờ quản trị viên kích hoạt và gán vai trò</strong>. Hãy báo cho quản trị viên, sau đó tải lại trang.</p>
       )}
       <button className="btn" onClick={() => void signOut()}>Đăng xuất</button>
     </Shell>

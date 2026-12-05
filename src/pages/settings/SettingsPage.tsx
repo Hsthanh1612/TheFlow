@@ -25,7 +25,7 @@ export function SettingsPage() {
   const canUsers = hasPerm(principal, 'user.manage', null);
   const items: { key: Tab; label: string }[] = [
     ...(canConfig ? ([{ key: 'types', label: 'Loại việc' }, { key: 'workflows', label: 'Quy trình duyệt' }, { key: 'roles', label: 'Vai trò & quyền' }, { key: 'templates', label: 'Mẫu việc & lặp' }, { key: 'units', label: 'Đơn vị & Ban' }] as { key: Tab; label: string }[]) : []),
-    ...(canUsers ? ([{ key: 'staff', label: 'Nhân sự' }, { key: 'delegation', label: 'Ủy quyền' }, { key: 'users', label: 'Người dùng' }] as { key: Tab; label: string }[]) : []),
+    ...(canUsers ? ([{ key: 'delegation', label: 'Ủy quyền' }, { key: 'users', label: 'Người dùng' }] as { key: Tab; label: string }[]) : []),
     ...(canConfig ? ([{ key: 'general', label: 'Thiết lập chung' }, { key: 'automation', label: 'Tự động hoá' }, { key: 'ai', label: 'Nhờ AI chỉnh cấu hình' }, { key: 'history', label: 'Lịch sử' }] as { key: Tab; label: string }[]) : []),
   ];
   const [tab, setTab] = useState<Tab>(items[0]?.key ?? 'users');

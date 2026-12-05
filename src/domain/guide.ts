@@ -39,9 +39,9 @@ export const GUIDES: Guide[] = [
       { t: 'Nắm tình hình', d: 'Mở “Tổng quan” để xem việc đang chạy, quá hạn và tiến độ từng đơn vị.' },
       { t: 'Duyệt việc chuyển lên', d: 'Vào “Chờ duyệt”. Chỉ những việc Trưởng đơn vị chuyển lên mới cần bạn.' },
       { t: 'Ủy quyền', d: 'Cấu hình, tab “Ủy quyền”: chọn người, chọn “Giao việc” hoặc “Duyệt việc”, chọn phạm vi. Thu hồi bất cứ lúc nào.' },
-      { t: 'Thêm người, lập Ban', d: 'Cấu hình, “Nhân sự”: dán danh sách email. “Đơn vị & Ban”: lập Ban mới trong 3 bước.' },
+      { t: 'Kích hoạt người mới, lập Ban', d: 'Cấu hình, “Người dùng”: kích hoạt và gán vai trò. “Đơn vị & Ban”: lập Ban mới trong 3 bước.' },
     ],
-    tip: 'Người trong danh sách nhân sự chỉ cần bấm “Đăng nhập bằng Google” bằng email trường là có đúng vai trò.',
+    tip: 'Người mới tự tạo tài khoản ở màn đăng nhập, rồi chờ bạn kích hoạt.',
   },
   {
     role: 'clerk', title: 'Thư ký / Giáo vụ', who: 'Theo dõi toàn Khoa và làm báo cáo, không duyệt việc.',

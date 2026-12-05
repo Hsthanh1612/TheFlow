@@ -434,15 +434,8 @@ test('13d. hồ sơ cá nhân: đổi họ tên, màu giao diện theo tài kho�
   await again.ctx.close();
 });
 
-test('13e. nhân sự theo email, thiết lập Ban 3 bước và ủy quyền', async () => {
+test('13e. thiết lập Ban 3 bước và ủy quyền', async () => {
   const p = admin.page;
-  await goSettingsTab(p, 'Nhân sự');
-  await p.getByLabel('Danh sách (email, họ tên)').fill('co.moi@truong.edu.vn, Cô Mới\nkhong-phai-email');
-  await expect(p.getByText('thiếu email hợp lệ')).toBeVisible();
-  await p.getByRole('button', { name: 'Thêm 1 người' }).click();
-  await expect(p.getByText('Đã thêm 1 người vào danh sách.')).toBeVisible();
-  await expect(p.getByRole('row', { name: /co\.moi@truong\.edu\.vn.*Chưa đăng nhập/ })).toBeVisible();
-
   await goSettingsTab(p, 'Đơn vị & Ban');
   await p.getByLabel('Tên', { exact: true }).first().fill('Ban Khảo thí');
   await p.getByLabel('Trưởng đơn vị').selectOption({ label: LECT.name });

@@ -18,8 +18,8 @@ export const TOUR: Record<string, TourText> = {
   '/tasks/calendar': { title: 'Lịch Khoa', text: 'Việc hiện trên lịch theo hạn. Bấm vào một ngày hoặc một việc để xem chi tiết.' },
   '/tasks/timeline': { title: 'Timeline', text: 'Mỗi việc là một thanh từ ngày bắt đầu tới hạn. Dùng để thấy việc nào chồng nhau hoặc sắp tới hạn.' },
   '/docs': { title: 'Tài liệu', text: 'Nơi ghi chú về cách lưu tài liệu. App lưu liên kết Google Drive trong từng việc, không lưu tệp.' },
-  '/settings': { title: 'Cấu hình', text: 'Thiết lập cho cả Khoa: nhân sự, đơn vị và Ban, ủy quyền, loại việc, quy trình duyệt.', byRole: {
-    dean: 'Nơi bạn thêm nhân sự bằng danh sách email, lập Ban mới, ủy quyền cho thành viên và chỉnh quy trình duyệt.',
+  '/settings': { title: 'Cấu hình', text: 'Thiết lập cho cả Khoa: người dùng, đơn vị và Ban, ủy quyền, loại việc, quy trình duyệt.', byRole: {
+    dean: 'Nơi bạn kích hoạt người dùng, lập Ban mới, ủy quyền cho thành viên và chỉnh quy trình duyệt.',
   } },
   '/manage/overview': { title: 'Tổng quan', text: 'Số việc đang chạy, quá hạn, hoàn thành và tiến độ từng đơn vị trong một màn hình.' },
   '/manage/approvals': { title: 'Chờ duyệt', text: 'Các việc đã nộp và đang chờ bạn quyết định: duyệt hoàn thành hoặc trả lại kèm lý do.', byRole: {
