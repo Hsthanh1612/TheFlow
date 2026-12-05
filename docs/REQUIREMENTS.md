@@ -1,5 +1,5 @@
 # Yêu cầu
-Nguồn: `design/QuanLyCongViecKhoa-mockup.html`, `design/QuanLyCongViecKhoa-quanly.html`, `BRIEF-QuanLyCongViecKhoa.md`, `Master_prompt.txt` (hạ tầng).
+Nguồn: `docs/design/QuanLyCongViecKhoa-mockup.html`, `docs/design/QuanLyCongViecKhoa-quanly.html`, `docs/BRIEF-QuanLyCongViecKhoa.md`, `docs/Master_prompt.txt` (hạ tầng).
 
 ## Chức năng (trạng thái so với mockup)
 | Thành phần mockup | Trạng thái |

@@ -1,6 +1,6 @@
 # Việc của Khoa
 
-Web app nội bộ để **Khoa phân chia công việc, theo dõi tiến độ và hạn chót**. Xây từ mockup (`design/`) và `BRIEF-QuanLyCongViecKhoa.md`, theo ràng buộc hạ tầng của `Master_prompt.txt`.
+Web app nội bộ để **Khoa phân chia công việc, theo dõi tiến độ và hạn chót**. Xây từ mockup (`docs/design/`) và `docs/BRIEF-QuanLyCongViecKhoa.md`, theo ràng buộc hạ tầng của `Master_prompt.txt`.
 
 **Nguyên tắc: cấu hình động.** Loại việc, trường dữ liệu, quy trình duyệt, vai trò/quyền, mẫu việc, cây tổ chức đều là dữ liệu cấu hình (sửa trong màn *Cấu hình*, hoặc nhập JSON `config/khoa.config.json`) — không viết cứng trong code.
 

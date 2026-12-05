@@ -3,7 +3,7 @@ Trạng thái: **Đã xác minh** (có bằng chứng) · **Chưa xác minh** ·
 
 1. **Tổng quan:** SPA Vite+React+TS, Firestore + Auth, GitHub Pages. — Đã xác minh (build + E2E trên emulator).
 2. **Chức năng:** 12 màn theo mockup + cấu hình động; xem `docs/REQUIREMENTS.md`. — Đã xác minh bằng E2E (luồng chính).
-3. **Tài liệu nguồn đã đọc:** `Master_prompt.txt`, `BRIEF-QuanLyCongViecKhoa.md`, 2 mockup HTML (copy ở `design/`).
+3. **Tài liệu nguồn đã đọc:** `docs/Master_prompt.txt`, `docs/BRIEF-QuanLyCongViecKhoa.md`, 2 mockup HTML (ở `docs/design/`).
 4. **Kiến trúc/nghiệp vụ:** `docs/ARCHITECTURE.md`, `ALGORITHM-SPEC.md`, `DATA-MODEL.md`.
 5. **Skills:** `docs/SKILLS-INVENTORY.md` (đã dùng: security-audit, web-design-guidelines).
 6. **Firebase Project:** `khoa-viec-261117-5550` đã tạo (Spark); **Firestore: Bị chặn** (API chưa bật, cần thao tác Console).
