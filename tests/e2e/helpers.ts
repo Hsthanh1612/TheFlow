@@ -3,8 +3,10 @@ import { expect, type Browser, type BrowserContext, type Page } from '@playwrigh
 export interface Session { ctx: BrowserContext; page: Page; errors: string[] }
 
 /** Mở một phiên trình duyệt riêng (cookie/IndexedDB riêng) và thu thập lỗi console/request. */
-export async function openSession(browser: Browser, viewport = { width: 1366, height: 900 }): Promise<Session> {
+export async function openSession(browser: Browser, viewport = { width: 1366, height: 900 }, welcome = false): Promise<Session> {
   const ctx = await browser.newContext({ viewport, locale: 'vi-VN' });
+  // Hộp chào lần đầu che màn hình; chỉ bật khi kiểm thử riêng nó.
+  if (!welcome) await ctx.addInitScript(() => { try { localStorage.setItem('khoa.welcome.off', '1'); } catch { /* bỏ qua */ } });
   const page = await ctx.newPage();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));

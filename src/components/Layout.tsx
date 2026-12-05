@@ -15,6 +15,8 @@ import { CommandPalette } from './CommandPalette';
 import { TimerChip } from './TimerChip';
 import { ThemePicker } from './ThemePicker';
 import { ModeToggle } from './ModeToggle';
+import { Logo } from './Logo';
+import { Welcome } from './Welcome';
 
 function NavItem({ to, icon, children, badge, badgeClass }: { to: string; icon: string; children: ReactNode; badge?: number; badgeClass?: string }) {
   return (
@@ -41,9 +43,10 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="app">
+      <Welcome />
       <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Bỏ qua tới nội dung</a>
       <aside className="side" aria-label="Điều hướng chính">
-        <div className="brand"><span className="logo" aria-hidden="true">K</span>Việc của Khoa</div>
+        <div className="brand"><Logo />Việc của Khoa</div>
         <nav className="col" style={{ gap: 4 }} aria-label="Menu">
           <NavItem to="/" icon="home">Việc của tôi</NavItem>
           <NavItem to="/tasks/kanban" icon="kanban">Bảng Kanban</NavItem>

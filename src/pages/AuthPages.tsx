@@ -4,12 +4,13 @@ import { useAuth } from '../state/auth';
 import { useToast } from '../state/toast';
 import { AppError, messageOf } from '../services/errors';
 import { Field, Loading } from '../components/ui';
+import { Logo } from '../components/Logo';
 
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main className="auth" id="main">
       <div className="card">
-        <div className="brand" style={{ padding: 0 }}><span className="logo" aria-hidden="true">K</span>Việc của Khoa</div>
+        <div className="brand" style={{ padding: 0 }}><Logo size={40} />Việc của Khoa</div>
         <h1 className="h1" style={{ fontSize: 18 }}>{title}</h1>
         {children}
       </div>

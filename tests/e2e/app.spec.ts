@@ -469,6 +469,19 @@ test('13f. hướng dẫn theo vai trò: mở sẵn đúng vai trò, đổi đư
   await expect(p.getByText('Ủy quyền', { exact: false }).first()).toBeVisible();
 });
 
+test('13g. hộp chào lần đăng nhập đầu: hiện đúng vai trò, đóng rồi không hiện lại', async ({ browser }) => {
+  const s = await openSession(browser, undefined, true);
+  await login(s.page, LECT.email);
+  const dlg = s.page.getByRole('dialog');
+  await expect(dlg.getByText('Trưởng đơn vị', { exact: false }).first()).toBeVisible({ timeout: 20_000 });
+  await dlg.getByRole('button', { name: 'Đã hiểu' }).click();
+  await expect(dlg).toBeHidden();
+  await s.page.reload();
+  await expectHome(s.page);
+  await expect(s.page.getByRole('dialog')).toHaveCount(0);
+  await s.ctx.close();
+});
+
 test('14. không có lỗi console / trang / request nghiêm trọng trong toàn bộ kịch bản', async () => {
   const all = [...admin.errors, ...an.errors];
   expect(all, all.join('\n')).toEqual([]);
