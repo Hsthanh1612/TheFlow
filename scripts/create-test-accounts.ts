@@ -1,8 +1,9 @@
 // Tạo 4 tài khoản thử TRÊN DATABASE THẬT: Chủ nhiệm khoa, Trưởng Ban Đào tạo, hai Thành viên (không quyền quản lý việc).
-// Chạy một lần, bằng tài khoản quản trị của bạn (mật khẩu chỉ nằm trong biến môi trường của lệnh, không lưu ở đâu):
-//   ADMIN_EMAIL=... ADMIN_PASSWORD=... VITE_FIREBASE_API_KEY=... VITE_FIREBASE_AUTH_DOMAIN=... VITE_FIREBASE_PROJECT_ID=... VITE_FIREBASE_APP_ID=... \
-//   npx tsx scripts/create-test-accounts.ts
-// Chạy lại nhiều lần được (đã có thì bỏ qua). Mật khẩu 3 tài khoản thử: TEST_PASSWORD (mặc định 123123).
+// Chạy một lần trong thư mục dự án:  npm run seed:accounts
+// Script hỏi tài khoản và mật khẩu quản trị của bạn (không lưu ở đâu), tự lấy cấu hình Firebase từ Firebase CLI đã đăng nhập.
+// Chạy lại nhiều lần được (đã có thì bỏ qua). Mật khẩu 4 tài khoản thử: TEST_PASSWORD (mặc định 123123).
+import { execFileSync } from 'node:child_process';
+import { createInterface } from 'node:readline';
 import { initializeApp } from 'firebase/app';
 import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { doc, getDoc, getFirestore, setDoc, writeBatch } from 'firebase/firestore';
@@ -10,9 +11,30 @@ import { MODEL_ROLES, makeRoster, rolesUpgrade, ROLE } from '../src/domain/org';
 import { computeScopes } from '../src/domain/permissions';
 import type { OrgUnit, Role } from '../src/domain/types';
 
-const need = (k: string): string => { const v = process.env[k]; if (!v) throw new Error(`Thiếu biến môi trường ${k}`); return v; };
-const config = { apiKey: need('VITE_FIREBASE_API_KEY'), authDomain: need('VITE_FIREBASE_AUTH_DOMAIN'), projectId: need('VITE_FIREBASE_PROJECT_ID'), appId: need('VITE_FIREBASE_APP_ID') };
-if (config.projectId.startsWith('demo-')) throw new Error('Đây là project demo; script này dành cho database thật.');
+const PROJECT = process.env.FIREBASE_PROJECT ?? 'khoa-viec-261117-5550';
+
+/** Hỏi một dòng; `hidden` = không hiện ký tự khi gõ (mật khẩu). */
+function ask(q: string, hidden = false): Promise<string> {
+  return new Promise((res) => {
+    const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
+    if (hidden) { (rl as unknown as { _writeToOutput: (s: string) => void })._writeToOutput = (s) => { if (s.includes(q)) process.stdout.write(s); }; }
+    rl.question(q, (a) => { rl.close(); if (hidden) process.stdout.write('\n'); res(a.trim()); });
+  });
+}
+
+/** Cấu hình web của app (công khai, không phải bí mật): lấy từ biến môi trường, nếu thiếu thì hỏi Firebase CLI đã đăng nhập. */
+function webConfig() {
+  const e = process.env;
+  if (e.VITE_FIREBASE_API_KEY && e.VITE_FIREBASE_AUTH_DOMAIN && e.VITE_FIREBASE_PROJECT_ID && e.VITE_FIREBASE_APP_ID) {
+    return { apiKey: e.VITE_FIREBASE_API_KEY, authDomain: e.VITE_FIREBASE_AUTH_DOMAIN, projectId: e.VITE_FIREBASE_PROJECT_ID, appId: e.VITE_FIREBASE_APP_ID };
+  }
+  const out = execFileSync('npx', ['firebase', 'apps:sdkconfig', 'WEB', '--project', PROJECT], { encoding: 'utf8' });
+  const get = (k: string) => new RegExp(`"?${k}"?\\s*:\\s*"([^"]+)"`).exec(out)?.[1] ?? '';
+  const c = { apiKey: get('apiKey'), authDomain: get('authDomain'), projectId: get('projectId'), appId: get('appId') };
+  if (!c.apiKey || !c.appId) throw new Error('Không lấy được cấu hình Firebase. Hãy chạy "npx firebase login" rồi thử lại.');
+  return c;
+}
+
 const TEST_PASSWORD = process.env.TEST_PASSWORD ?? '123123';
 const DOMAIN = process.env.VITE_USERNAME_DOMAIN ?? 'khoa.test';
 const at = () => new Date().toISOString();
@@ -25,9 +47,13 @@ const ACCOUNTS = [
 ];
 
 async function main() {
+  const config = webConfig();
+  if (config.projectId.startsWith('demo-')) throw new Error('Đây là project demo; script này dành cho database thật.');
+  const adminEmail = process.env.ADMIN_EMAIL ?? (await ask('Tài khoản quản trị (email hoặc tên đăng nhập): '));
+  const adminPassword = process.env.ADMIN_PASSWORD ?? (await ask('Mật khẩu: ', true));
   const admin = initializeApp(config, 'admin');
   const aAuth = getAuth(admin); const aDb = getFirestore(admin);
-  const cred = await signInWithEmailAndPassword(aAuth, need('ADMIN_EMAIL'), need('ADMIN_PASSWORD'));
+  const cred = await signInWithEmailAndPassword(aAuth, adminEmail.includes('@') ? adminEmail : `${adminEmail}@${DOMAIN}`, adminPassword);
   console.log('Đã đăng nhập quản trị:', cred.user.email);
 
   // 1) Cấu hình: vai trò theo mô hình mới + đơn vị Ban Đào tạo (chỉ thêm/ghi đè đúng các mục này)
