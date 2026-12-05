@@ -28,6 +28,7 @@ function NavItem({ to, icon, children, badge, badgeClass }: { to: string; icon: 
 
 export function Layout({ children }: { children: ReactNode }) {
   const { principal, profile } = useAuth();
+  const loc = useLocation();
   const { units, tasks, today, settings, wfOfTask, categoryOfTask } = useData();
   const showManage = hasAnyScope(principal, 'manage.view');
   const canBulk = hasAnyScope(principal, 'task.bulk_assign');
@@ -48,7 +49,6 @@ export function Layout({ children }: { children: ReactNode }) {
           <NavItem to="/tasks/kanban" icon="kanban">Bảng Kanban</NavItem>
           <NavItem to="/tasks/calendar" icon="calendar">Lịch Khoa</NavItem>
           <NavItem to="/tasks/timeline" icon="timeline">Timeline</NavItem>
-          <NavItem to="/goals" icon="target">Mục tiêu</NavItem>
           <NavItem to="/docs" icon="doc">Tài liệu</NavItem>
           {(canConfig || canUsers) && <NavItem to="/settings" icon="settings">Cấu hình</NavItem>}
           {showManage && (
@@ -59,14 +59,22 @@ export function Layout({ children }: { children: ReactNode }) {
               {canBulk && <NavItem to="/manage/assign" icon="users">Giao công việc</NavItem>}
               <NavItem to="/manage/risks" icon="warn" badge={risks} badgeClass="late">Cảnh báo quá hạn</NavItem>
               <NavItem to="/manage/units" icon="users">Tiến độ đơn vị</NavItem>
-              <NavItem to="/manage/workload" icon="workload">Khối lượng công việc</NavItem>
-              <NavItem to="/manage/time" icon="clock">Giờ công</NavItem>
-              <NavItem to="/manage/trends" icon="trend">Xu hướng</NavItem>
               {canReport && <NavItem to="/manage/reports" icon="doc">Báo cáo &amp; xuất file</NavItem>}
             </>
           )}
+          <details className="adv" open={['/goals', '/manage/workload', '/manage/time', '/manage/trends'].includes(loc.pathname)}>
+            <summary className="sec">Nâng cao</summary>
+            <NavItem to="/goals" icon="target">Mục tiêu</NavItem>
+            {showManage && (
+              <>
+                <NavItem to="/manage/workload" icon="workload">Khối lượng công việc</NavItem>
+                <NavItem to="/manage/time" icon="clock">Giờ công</NavItem>
+                <NavItem to="/manage/trends" icon="trend">Xu hướng</NavItem>
+              </>
+            )}
+          </details>
         </nav>
-        <div className="sec">Bộ môn / Tổ</div>
+        <div className="sec">Bộ môn / Ban / Tổ</div>
         {units.filter((u) => u.parentId !== null && !u.archived).map((u) => (
           <div className="unit" key={u.id}><i className="dot" style={{ background: u.color }} />{u.name}</div>
         ))}

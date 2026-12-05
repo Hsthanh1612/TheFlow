@@ -3,6 +3,9 @@ export const PASSWORD = '123123';
 export const ADMIN = { name: 'Test Case', email: 'test_case@khoa.test' };
 export interface Member { name: string; email: string; role: string; unit: string }
 export const MEMBERS: Member[] = [
+  { name: 'Chủ nhiệm Khoa (test)', email: 'chu_nhiem@khoa.test', role: 'truong_khoa', unit: 'khoa' },
+  { name: 'Trưởng Ban Đào tạo (test)', email: 'truong_ban@khoa.test', role: 'truong_bo_mon', unit: 'ban_dt' },
+  { name: 'Thành viên (test)', email: 'thanh_vien@khoa.test', role: 'giang_vien', unit: 'cnpm' },
   { name: 'Nguyễn Văn An', email: 'an@khoa.test', role: 'truong_bo_mon', unit: 'cnpm' },
   { name: 'Trần Thị Bích', email: 'bich@khoa.test', role: 'truong_bo_mon', unit: 'httt' },
   { name: 'Đặng Quốc Huy', email: 'huy@khoa.test', role: 'truong_bo_mon', unit: 'khdl' },

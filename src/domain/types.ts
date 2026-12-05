@@ -52,7 +52,7 @@ export interface TaskType {
   archived: boolean;
 }
 
-export type OrgKind = 'khoa' | 'bomon' | 'to';
+export type OrgKind = 'khoa' | 'bomon' | 'ban' | 'to';
 
 export interface OrgUnit {
   id: string;

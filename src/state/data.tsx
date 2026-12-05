@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { subscribeRoster, type RosterDoc } from '../services/firebase/rosterRepo';
 import { subscribeAutomations, subscribeConfig, subscribeGoals, subscribeNotifications, subscribeSnapshots, subscribeTasks, subscribeTimeEntries, subscribeTimer, type ConfigData } from '../services/firebase/subscriptions';
 import type { AppError } from '../services/errors';
 import { useAuth } from './auth';
-import { hasAnyScope, scopeUnits } from '../domain/permissions';
+import { hasAnyScope, hasPerm, scopeUnits } from '../domain/permissions';
 import { categoryOf } from '../domain/workflow';
 import { DEFAULT_SETTINGS, type AppNotification, type Automation, type Goal, type OrgUnit, type RunningTimer, type StateCategory, type Task, type TaskType, type TimeEntry, type UserProfile, type WeekSnapshot, type Workflow } from '../domain/types';
 import { todayLocal } from '../domain/dates';
@@ -15,6 +16,7 @@ export interface DataState extends ConfigData {
   timer: RunningTimer | null;
   goals: Goal[];
   automations: Automation[];
+  roster: RosterDoc[]; // chỉ có với người quản lý người dùng
   snapshots: WeekSnapshot[]; // chỉ có với người có quyền xem khu vực Quản lý
   ready: boolean; // cấu hình + việc đã tải lần đầu
   errors: string[];
@@ -57,7 +59,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [goals, setGoals] = useState<Goal[]>([]);
   const [automations, setAutomations] = useState<Automation[]>([]);
   const [snapshots, setSnapshots] = useState<WeekSnapshot[]>([]);
+  const [roster, setRoster] = useState<RosterDoc[]>([]);
   const canManage = hasAnyScope(principal, 'manage.view');
+  const canUsers = hasPerm(principal, 'user.manage', null);
   const [loaded, setLoaded] = useState<Loaded>({});
   const [errors, setErrors] = useState<string[]>([]);
   const [today, setToday] = useState(todayLocal());
@@ -83,11 +87,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
       subscribeGoals(setGoals, onErr),
       subscribeAutomations(setAutomations, onErr),
       ...(canManage ? [subscribeSnapshots(setSnapshots, onErr)] : []),
+      ...(canUsers ? [subscribeRoster(setRoster, onErr)] : []),
     ];
     return () => offs.forEach((o) => o());
     // scopeKey thay cho scope (mảng mới mỗi render) để không tạo lại listener vô cớ
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [uid, scopeKey, canManage]);
+  }, [uid, scopeKey, canManage, canUsers]);
 
   const value = useMemo<DataState>(() => {
     const unitMap = new Map(cfg.units.map((u) => [u.id, u]));
@@ -97,7 +102,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const wfOfType = (typeId: string) => wfMap.get(typeMap.get(typeId)?.workflowId ?? '');
     const wfOfTask = (t: Task) => wfMap.get(t.workflowId) ?? wfOfType(t.typeId);
     return {
-      ...cfg, tasks, notifications, timeEntries, timer, goals, automations, snapshots, errors, today,
+      ...cfg, tasks, notifications, timeEntries, timer, goals, automations, snapshots, roster, errors, today,
       ready: ['units', 'roles', 'workflows', 'taskTypes', 'users', 'settings', 'tasks'].every((k) => loaded[k as keyof Loaded]),
       unitById: (id) => (id ? unitMap.get(id) : undefined),
       typeById: (id) => typeMap.get(id),
@@ -109,7 +114,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       categoryOfTask: (t) => categoryOf(wfOfTask(t), t.stateKey),
       stateLabel: (t) => wfOfTask(t)?.states.find((s) => s.key === t.stateKey)?.label ?? t.stateKey,
     };
-  }, [cfg, tasks, notifications, timeEntries, timer, goals, automations, snapshots, errors, today, loaded]);
+  }, [cfg, tasks, notifications, timeEntries, timer, goals, automations, snapshots, roster, errors, today, loaded]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

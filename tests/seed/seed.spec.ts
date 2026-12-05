@@ -12,6 +12,7 @@ test('nạp dữ liệu mẫu vào Emulator', async ({ browser }) => {
     const s = await openSession(browser);
     await register(s.page, m.name, m.email, PASSWORD);
     await expect(s.page.getByRole('heading', { name: 'Đang chờ kích hoạt' })).toBeVisible();
+    await s.page.waitForTimeout(2000); // hồ sơ hiện ngay từ bộ nhớ đệm; chờ ghi lên máy chủ xong rồi mới đóng
     await s.ctx.close();
   }
 

@@ -46,7 +46,7 @@ export const unitSchema = z.object({
   id: key,
   parentId: key.nullable(),
   name: z.string().min(1).max(80),
-  kind: z.enum(['khoa', 'bomon', 'to']),
+  kind: z.enum(['khoa', 'bomon', 'ban', 'to']),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   headId: z.string().max(128).nullable(),
   archived: z.boolean(),

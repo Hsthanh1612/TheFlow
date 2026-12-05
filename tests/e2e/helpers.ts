@@ -33,6 +33,9 @@ export async function register(page: Page, name: string, email: string, password
 /** `navigate=false`: đang ở màn đăng nhập sau khi đăng xuất — không tải lại trang (tránh đua với việc ghi phiên vào IndexedDB). */
 export async function login(page: Page, email: string, password = 'matkhau123', navigate = true) {
   if (navigate) await page.goto('/');
+  const pw = page.getByRole('button', { name: 'Đăng nhập bằng tài khoản và mật khẩu' });
+  await pw.or(page.getByLabel('Email')).first().waitFor();
+  if (await pw.isVisible()) await pw.click();
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Mật khẩu').fill(password);
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();

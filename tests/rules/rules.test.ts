@@ -129,8 +129,11 @@ describe('quản lý người dùng', () => {
   it('quản trị kích hoạt người dùng và gán quyền', async () => {
     await assertSucceeds(updateDoc(doc(as('admin'), 'users/off'), { active: true, unitId: 'bm2', assignments: [{ roleKey: 'giang_vien', unitId: 'bm2' }], scopes: {} }));
   });
-  it('Trưởng khoa (không có user.manage) không sửa được quyền của người khác', async () => {
-    await assertFails(updateDoc(doc(as('dean'), 'users/an'), { scopes: { 'config.edit': ['*'] } }));
+  it('Trưởng đơn vị (không có user.manage) không sửa được quyền của người khác', async () => {
+    await assertFails(updateDoc(doc(as('head1'), 'users/an'), { scopes: { 'config.edit': ['*'] } }));
+  });
+  it('Chủ nhiệm khoa (có user.manage) ủy quyền được cho thành viên', async () => {
+    await assertSucceeds(updateDoc(doc(as('dean'), 'users/an'), { assignments: [{ roleKey: 'uq_duyet', unitId: 'khoa' }], scopes: { 'task.approve': ['*'] } }));
   });
   it('giảng viên không tự nâng quyền; chỉ tự sửa được tên', async () => {
     const db = as('an');

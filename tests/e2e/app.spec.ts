@@ -29,8 +29,8 @@ test('1. quản trị viên đầu tiên thiết lập hệ thống', async ({ b
 });
 
 test('2. quản trị tạo bộ môn; hai người dùng đăng ký và chờ kích hoạt', async ({ browser }) => {
-  await goSettingsTab(admin.page, 'Cây tổ chức');
-  await admin.page.getByLabel('Tên', { exact: true }).fill('Bộ môn 1');
+  await goSettingsTab(admin.page, 'Đơn vị & Ban');
+  await admin.page.locator('#un-name').fill('Bộ môn 1');
   await admin.page.getByRole('button', { name: 'Thêm', exact: true }).click();
   await expect(admin.page.getByLabel('Tên Bộ môn 1')).toBeVisible();
 
@@ -54,7 +54,7 @@ test('3. quản trị kích hoạt người dùng và gán vai trò Giảng viê
   await admin.page.getByLabel('Kích hoạt tài khoản').check();
   await admin.page.getByLabel('Đơn vị:').selectOption({ label: 'Bộ môn 1' });
   await admin.page.getByRole('button', { name: '+ Thêm vai trò' }).click();
-  await admin.page.getByLabel('Vai trò', { exact: true }).selectOption({ label: 'Giảng viên' });
+  await admin.page.getByLabel('Vai trò', { exact: true }).selectOption({ label: 'Thành viên' });
   await admin.page.getByLabel('Phạm vi').selectOption({ label: 'Bộ môn 1' });
   await admin.page.getByRole('button', { name: 'Lưu', exact: true }).click();
   await expect(admin.page.getByText('Đã lưu quyền người dùng.')).toBeVisible();
@@ -432,6 +432,32 @@ test('13d. hồ sơ cá nhân: đổi họ tên, màu giao diện theo tài kho�
   await login(again.page, ADMIN.email, 'matkhaumoi456');
   await expectHome(again.page, 'Hoàng Dũng (Trưởng khoa)');
   await again.ctx.close();
+});
+
+test('13e. nhân sự theo email, thiết lập Ban 3 bước và ủy quyền', async () => {
+  const p = admin.page;
+  await goSettingsTab(p, 'Nhân sự');
+  await p.getByLabel('Danh sách (email, họ tên)').fill('co.moi@truong.edu.vn, Cô Mới\nkhong-phai-email');
+  await expect(p.getByText('thiếu email hợp lệ')).toBeVisible();
+  await p.getByRole('button', { name: 'Thêm 1 người' }).click();
+  await expect(p.getByText('Đã thêm 1 người vào danh sách.')).toBeVisible();
+  await expect(p.getByRole('row', { name: /co\.moi@truong\.edu\.vn.*Chưa đăng nhập/ })).toBeVisible();
+
+  await goSettingsTab(p, 'Đơn vị & Ban');
+  await p.getByLabel('Tên', { exact: true }).first().fill('Ban Khảo thí');
+  await p.getByLabel('Trưởng đơn vị').selectOption({ label: LECT.name });
+  await p.getByRole('button', { name: 'Tạo đơn vị' }).click();
+  await expect(p.getByText('Đã tạo đơn vị.')).toBeVisible();
+  await expect(p.getByLabel('Tên Ban Khảo thí')).toBeVisible();
+
+  await goSettingsTab(p, 'Ủy quyền');
+  await p.getByLabel('Người nhận').selectOption({ label: LECT.name });
+  await p.getByLabel('Phạm vi').selectOption({ label: 'Toàn Khoa' });
+  await p.getByRole('button', { name: 'Ủy quyền', exact: true }).click();
+  await expect(p.getByText('Đã ủy quyền.')).toBeVisible();
+  await expect(p.getByRole('row', { name: /Duyệt việc.*Toàn Khoa/ })).toBeVisible();
+  await p.getByRole('button', { name: 'Thu hồi' }).first().click();
+  await expect(p.getByText('Đã thu hồi.')).toBeVisible();
 });
 
 test('14. không có lỗi console / trang / request nghiêm trọng trong toàn bộ kịch bản', async () => {

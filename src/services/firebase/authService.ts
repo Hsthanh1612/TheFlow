@@ -92,13 +92,28 @@ export async function signOut(): Promise<void> {
   await fbSignOut(getServices().auth);
 }
 
-/** Tạo hồ sơ chưa kích hoạt nếu chưa có (không ghi đè hồ sơ hiện có). */
+/**
+ * Tạo hồ sơ khi đăng nhập lần đầu (không ghi đè hồ sơ hiện có). Nếu email có trong danh sách nhân sự (roster)
+ * thì nhận đúng đơn vị + vai trò đã soạn sẵn và được kích hoạt ngay; ngược lại tạo hồ sơ chờ kích hoạt.
+ */
 export async function ensureProfile(user: User, name?: string): Promise<void> {
   const { db } = getServices();
   const ref = doc(db, 'users', user.uid);
   const snap = await getDoc(ref);
   if (snap.exists()) return;
   if (!user.email) throw new Error('Tài khoản không có email.');
+  const email = user.email.toLowerCase();
+  let r: Record<string, unknown> | null = null;
+  try {
+    const rs = await getDoc(doc(db, 'roster', email));
+    if (rs.exists()) r = rs.data();
+  } catch { /* không đọc được danh sách => xử lý như người ngoài danh sách */ }
+  if (r) {
+    try {
+      await setDoc(ref, { name: r.name, email: user.email, active: true, unitId: r.unitId ?? null, assignments: r.assignments ?? [], scopes: r.scopes ?? {}, createdAt: nowIso() });
+      return;
+    } catch { /* email chưa xác minh hoặc danh sách bị sửa => rơi về hồ sơ chờ kích hoạt */ }
+  }
   await setDoc(ref, {
     name: (name ?? user.displayName ?? user.email.split('@')[0]).trim().slice(0, 100) || 'Người dùng',
     email: user.email,

@@ -43,6 +43,39 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ---------- Danh sách nhân sự (vai trò soạn sẵn theo email) ----------
+    function myEmail() { return request.auth.token.email is string ? request.auth.token.email.lower() : ''; }
+    function rosterPath(e) { return /databases/$(database)/documents/roster/$(e); }
+    function canManageUsers() { return isActive() && hasGlobal('user.manage'); }
+    // Email Google phải đã xác minh; tài khoản tên đăng nhập do quản trị tạo thì gắn sẵn uid.
+    function rosterClaim() {
+      let e = myEmail();
+      let d = request.resource.data;
+      return e != '' && exists(rosterPath(e))
+        && (get(rosterPath(e)).data.uid == uid() || (get(rosterPath(e)).data.uid == null && request.auth.token.email_verified == true))
+        && d.keys().hasOnly(['name', 'email', 'active', 'unitId', 'assignments', 'scopes', 'createdAt'])
+        && d.email.lower() == e && d.active == true
+        && d.name == get(rosterPath(e)).data.name
+        && d.unitId == get(rosterPath(e)).data.unitId
+        && d.assignments == get(rosterPath(e)).data.assignments
+        && d.scopes == get(rosterPath(e)).data.scopes
+        && isIso(d.createdAt);
+    }
+    match /roster/{email} {
+      allow get: if (signedIn() && myEmail() == email) || canManageUsers();
+      allow list: if canManageUsers();
+      allow create, update: if canManageUsers()
+        && request.resource.data.keys().hasOnly(['email', 'name', 'unitId', 'assignments', 'scopes', 'uid', 'createdAt', 'createdBy'])
+        && request.resource.data.email == email && email.matches('^[^@ ]+@[^@ ]+$')
+        && isStr(request.resource.data.name, 1, 100)
+        && (request.resource.data.unitId == null || request.resource.data.unitId is string)
+        && request.resource.data.assignments is list && request.resource.data.assignments.size() <= 20
+        && request.resource.data.scopes is map
+        && (request.resource.data.uid == null || request.resource.data.uid is string)
+        && request.resource.data.createdBy == uid() && isIso(request.resource.data.createdAt);
+      allow delete: if canManageUsers();
+    }
+
     // ---------- Người dùng ----------
     match /users/{id} {
       allow get: if signedIn() && (id == uid() || isActive());
@@ -56,7 +89,9 @@ service cloud.firestore {
         && request.resource.data.unitId == null
         && request.resource.data.assignments.size() == 0
         && request.resource.data.scopes.size() == 0
-        && isIso(request.resource.data.createdAt);
+        && isIso(request.resource.data.createdAt)
+        // Hoặc: nhận vai trò đã soạn sẵn trong danh sách nhân sự (roster/{email}).
+        || (signedIn() && id == uid() && rosterClaim());
       allow update: if signedIn() && (
         // người dùng tự sửa tên và chủ đề màu giao diện (không có trường nào khác)
         (id == uid() && hasProfile() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'theme', 'mode']) && isStr(request.resource.data.name, 1, 100)

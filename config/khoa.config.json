@@ -31,7 +31,7 @@
     },
     {
       "key": "truong_khoa",
-      "name": "Trưởng khoa",
+      "name": "Chủ nhiệm khoa",
       "permissions": [
         "task.view_all",
         "task.assign",
@@ -41,13 +41,14 @@
         "task.extend",
         "manage.view",
         "report.export",
-        "config.edit"
+        "config.edit",
+        "user.manage"
       ],
       "archived": false
     },
     {
       "key": "truong_bo_mon",
-      "name": "Trưởng bộ môn",
+      "name": "Trưởng đơn vị (bộ môn/ban)",
       "permissions": [
         "task.view_all",
         "task.assign",
@@ -62,15 +63,39 @@
     },
     {
       "key": "giang_vien",
-      "name": "Giảng viên",
+      "name": "Thành viên",
       "permissions": [],
       "archived": false
     },
     {
       "key": "giao_vu",
-      "name": "Giáo vụ",
+      "name": "Thư ký / Giáo vụ",
       "permissions": [
-        "task.view_all"
+        "task.view_all",
+        "manage.view",
+        "report.export"
+      ],
+      "archived": false
+    },
+    {
+      "key": "uq_giao_viec",
+      "name": "Được giao quyền giao việc",
+      "permissions": [
+        "task.view_all",
+        "task.assign",
+        "task.bulk_assign",
+        "manage.view"
+      ],
+      "archived": false
+    },
+    {
+      "key": "uq_duyet",
+      "name": "Được giao quyền duyệt",
+      "permissions": [
+        "task.view_all",
+        "task.approve",
+        "task.extend",
+        "manage.view"
       ],
       "archived": false
     }
@@ -203,7 +228,7 @@
     },
     {
       "id": "duyet_2_cap",
-      "name": "Duyệt 2 cấp (Trưởng bộ môn → Trưởng khoa)",
+      "name": "Trưởng đơn vị duyệt (có thể chuyển lên Chủ nhiệm khoa)",
       "initialState": "todo",
       "states": [
         {
@@ -218,12 +243,12 @@
         },
         {
           "key": "bm_review",
-          "label": "Trưởng bộ môn duyệt",
+          "label": "Trưởng đơn vị duyệt",
           "category": "review"
         },
         {
           "key": "dean_review",
-          "label": "Trưởng khoa duyệt",
+          "label": "Chủ nhiệm khoa duyệt",
           "category": "review"
         },
         {
@@ -259,6 +284,15 @@
           "allowed": [
             "assignee",
             "assigner"
+          ],
+          "requiresComment": false
+        },
+        {
+          "from": "bm_review",
+          "to": "done",
+          "allowed": [
+            "reviewer",
+            "approver"
           ],
           "requiresComment": false
         },
@@ -321,6 +355,10 @@
           "assignee",
           "assigner"
         ],
+        "bm_review>done": [
+          "reviewer",
+          "approver"
+        ],
         "bm_review>dean_review": [
           "reviewer",
           "approver"
@@ -343,6 +381,7 @@
         "todo>doing": false,
         "doing>todo": false,
         "doing>bm_review": false,
+        "bm_review>done": false,
         "bm_review>dean_review": false,
         "bm_review>doing": true,
         "dean_review>done": false,

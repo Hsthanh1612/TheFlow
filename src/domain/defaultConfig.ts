@@ -1,3 +1,4 @@
+import { MODEL_ROLES } from './org';
 import type { KhoaConfig } from './config';
 import type { ActorKind, FieldDef, Workflow } from './types';
 import { withDerived } from './workflow';
@@ -31,16 +32,17 @@ export function defaultConfig(): KhoaConfig {
       ['review', 'doing', ['reviewer', 'approver'], true],
       ['done', 'doing', ['assigner', 'approver']],
     ]),
-    wf('duyet_2_cap', 'Duyệt 2 cấp (Trưởng bộ môn → Trưởng khoa)', 'todo', [
+    wf('duyet_2_cap', 'Trưởng đơn vị duyệt (có thể chuyển lên Chủ nhiệm khoa)', 'todo', [
       { key: 'todo', label: 'Giao việc', category: 'todo' },
       { key: 'doing', label: 'Thực hiện', category: 'doing' },
-      { key: 'bm_review', label: 'Trưởng bộ môn duyệt', category: 'review' },
-      { key: 'dean_review', label: 'Trưởng khoa duyệt', category: 'review' },
+      { key: 'bm_review', label: 'Trưởng đơn vị duyệt', category: 'review' },
+      { key: 'dean_review', label: 'Chủ nhiệm khoa duyệt', category: 'review' },
       { key: 'done', label: 'Hoàn thành', category: 'done' },
     ], [
       ['todo', 'doing', DO],
       ['doing', 'todo', DO],
       ['doing', 'bm_review', ['assignee', 'assigner']],
+      ['bm_review', 'done', ['reviewer', 'approver']],
       ['bm_review', 'dean_review', ['reviewer', 'approver']],
       ['bm_review', 'doing', ['reviewer', 'approver'], true],
       ['dean_review', 'done', ['approver_all']],
@@ -63,10 +65,7 @@ export function defaultConfig(): KhoaConfig {
     units: [{ id: 'khoa', parentId: null, name: 'Khoa', kind: 'khoa', color: '#2F6BE0', headId: null, archived: false }],
     roles: [
       { key: 'quan_tri', name: 'Quản trị', permissions: ['task.view_all', 'task.assign', 'task.bulk_assign', 'task.approve', 'task.reassign', 'task.extend', 'manage.view', 'report.export', 'config.edit', 'user.manage'], archived: false },
-      { key: 'truong_khoa', name: 'Trưởng khoa', permissions: ['task.view_all', 'task.assign', 'task.bulk_assign', 'task.approve', 'task.reassign', 'task.extend', 'manage.view', 'report.export', 'config.edit'], archived: false },
-      { key: 'truong_bo_mon', name: 'Trưởng bộ môn', permissions: ['task.view_all', 'task.assign', 'task.bulk_assign', 'task.approve', 'task.reassign', 'task.extend', 'manage.view', 'report.export'], archived: false },
-      { key: 'giang_vien', name: 'Giảng viên', permissions: [], archived: false },
-      { key: 'giao_vu', name: 'Giáo vụ', permissions: ['task.view_all'], archived: false },
+      ...MODEL_ROLES.map((r) => ({ ...r, permissions: [...r.permissions] })),
     ],
     workflows,
     taskTypes: [

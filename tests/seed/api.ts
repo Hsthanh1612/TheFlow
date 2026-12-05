@@ -49,8 +49,9 @@ export async function seed(): Promise<string> {
     { id: 'httt', name: 'Bộ môn Hệ thống thông tin', color: '#0FB5AE', head: 'bich@khoa.test' },
     { id: 'khdl', name: 'Bộ môn Khoa học dữ liệu', color: '#FF6B5E', head: 'huy@khoa.test' },
     { id: 'mmt', name: 'Bộ môn Mạng máy tính', color: '#F5A524', head: 'nam@khoa.test' },
+    { id: 'ban_dt', name: 'Ban Đào tạo', color: '#2FA66A', head: 'truong_ban@khoa.test', kind: 'ban' as const },
   ];
-  cfg.units = [{ ...cfg.units[0], name: 'Khoa Công nghệ thông tin', headId: adminUid }, ...unitDefs.map((u) => ({ id: u.id, parentId: 'khoa', name: u.name, kind: 'bomon' as const, color: u.color, headId: uid(u.head), archived: false }))];
+  cfg.units = [{ ...cfg.units[0], name: 'Khoa Công nghệ thông tin', headId: uid('chu_nhiem@khoa.test') }, ...unitDefs.map((u) => ({ id: u.id, parentId: 'khoa', name: u.name, kind: ('kind' in u ? u.kind : 'bomon') as 'bomon' | 'ban', color: u.color, headId: uid(u.head), archived: false }))];
   cfg.templates = [
     { id: 'tpl_kh_giang_day', name: 'Nộp kế hoạch giảng dạy', typeId: 'giao_vu', title: 'Nộp kế hoạch giảng dạy học kỳ', description: 'Nộp kế hoạch giảng dạy theo mẫu của Khoa.', priority: 'normal', checklist: ['Điền biểu mẫu', 'Trưởng bộ môn ký', 'Nộp cho giáo vụ'], dueOffsetDays: 7, recurrence: { kind: 'term', active: true }, archived: false },
     { id: 'tpl_hop_bm', name: 'Họp bộ môn định kỳ', typeId: 'hop', title: 'Họp bộ môn tháng', description: 'Họp giao ban bộ môn.', priority: 'normal', checklist: ['Chuẩn bị nội dung', 'Ghi biên bản'], dueOffsetDays: 3, recurrence: { kind: 'monthly', active: true }, archived: false },
@@ -73,6 +74,8 @@ export async function seed(): Promise<string> {
   const rev = (email?: string) => (email ? [uid(email)] : []);
   const tasks: T[] = [
     // Báo cáo (duyệt 2 cấp)
+    { title: 'Soạn kế hoạch giảng dạy học phần Nhập môn lập trình', type: 'giao_vu', unit: 'cnpm', who: ['thanh_vien@khoa.test'], reviewer: 'an@khoa.test', start: -2, due: 9, pri: 'normal', final: 'doing', desc: 'Việc mẫu của tài khoản thành viên.' },
+    { title: 'Rà soát chương trình đào tạo ngành CNTT', type: 'bao_cao', unit: 'ban_dt', who: ['truong_ban@khoa.test'], reviewer: 'chu_nhiem@khoa.test', start: -5, due: 12, pri: 'high', fields: { hoc_ky: 'HK1' }, final: 'doing', desc: 'Việc mẫu của Trưởng Ban Đào tạo.' },
     { title: 'Báo cáo tổng kết học kỳ 1', type: 'bao_cao', unit: 'cnpm', who: ['cuong@khoa.test'], reviewer: 'an@khoa.test', start: -20, due: 6, pri: 'high', labels: ['học kỳ', 'quan trọng'], check: ['Thu thập số liệu', 'Viết báo cáo', 'Trưởng bộ môn xem', 'Nộp Khoa'], fields: { hoc_ky: 'HK1', don_vi_nop: 'Bộ môn CNPM' }, final: 'doing', desc: 'Tổng kết kết quả giảng dạy và nghiên cứu học kỳ 1.' },
     { title: 'Báo cáo tình hình sinh viên cảnh báo học vụ', type: 'bao_cao', unit: 'httt', who: ['duc@khoa.test'], reviewer: 'bich@khoa.test', start: -12, due: 2, pri: 'high', fields: { hoc_ky: 'HK1' }, final: 'review' },
     { title: 'Báo cáo kết quả khảo sát sinh viên', type: 'bao_cao', unit: 'khdl', who: ['ha@khoa.test'], reviewer: 'huy@khoa.test', start: -40, due: -25, fields: { hoc_ky: 'HK hè' }, final: 'done' },
