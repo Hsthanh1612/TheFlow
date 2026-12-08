@@ -534,12 +534,12 @@ i.sw.wl-ok { background: #7ED6A1; } i.sw.wl-high { background: #F5C15A; } i.sw.w
 .u-row b { white-space: nowrap; }
 
 /* Nút gạt sáng/tối */
-.modetog { position: relative; width: 52px; height: 28px; flex: none; border-radius: 999px; border: 2px solid var(--edge); background: linear-gradient(160deg, #fff6d6, #cfe6ff); cursor: pointer; padding: 0; display: inline-flex; align-items: center; justify-content: space-between; padding-inline: 6px; color: #b7791f; transition: background .45s var(--ease), border-color .3s; }
+.modetog { position: relative; width: 64px; height: 36px; flex: none; border-radius: 999px; border: 2px solid var(--edge); background: linear-gradient(160deg, #fff6d6, #cfe6ff); cursor: pointer; padding: 0; display: inline-flex; align-items: center; justify-content: space-between; padding-inline: 8px; color: #b7791f; transition: background .45s var(--ease), border-color .3s; }
 .modetog .mt-moon { color: #9aa6d6; }
 .modetog .mt-sun { color: #e0a100; }
-.modetog .mt-knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), background .3s; }
+.modetog .mt-knob { position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), background .3s; }
 .modetog.dark { background: linear-gradient(160deg, #1b2347, #0b1022); }
-.modetog.dark .mt-knob { transform: translateX(24px); background: #e9edff; }
+.modetog.dark .mt-knob { transform: translateX(28px); background: #e9edff; }
 .modetog:hover .mt-knob { box-shadow: 0 1px 8px rgba(0, 0, 0, .4); }
 .modetog:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
 .modetog svg { position: relative; z-index: 1; transition: transform .45s var(--ease), opacity .3s; }
@@ -592,3 +592,7 @@ i.sw.wl-ok { background: #7ED6A1; } i.sw.wl-high { background: #F5C15A; } i.sw.w
 .page .screen > :nth-child(5) { animation-delay: .2s; }
 .page .screen > :nth-child(n+6) { animation-delay: .25s; }
 @media (prefers-reduced-motion: reduce) { .nav-pill.go, .page, .page .screen > *, .nav.on svg { animation: none !important; transition: none !important; } }
+
+/* Đổi sáng/tối: vòng tròn loang từ nút bấm (View Transitions). Tắt chuyển màu thường để ảnh chụp giao diện mới không bị lưng chừng. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.vt-mode :not(.modetog, .modetog *), .vt-mode ::before, .vt-mode ::after { transition: none !important; }
